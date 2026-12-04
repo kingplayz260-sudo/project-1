@@ -62,8 +62,9 @@
     setText("photo-caption", cfg.photoCaption);
 
     const initialEl = document.getElementById("portrait-initial");
-    if (initialEl && cfg.recipientName) {
-      const cleanName = cfg.recipientName.replace(/[^A-Za-z0-9]/g, "");
+    const monogramSource = cfg.recipientNickname || cfg.recipientName;
+    if (initialEl && monogramSource) {
+      const cleanName = monogramSource.replace(/[^A-Za-z0-9]/g, "");
       initialEl.textContent = cleanName ? cleanName[0].toUpperCase() : "✨";
     }
 
@@ -127,6 +128,7 @@
     const gc = cfg.giftStage?.giftCard;
     if (gc) {
       setText("gift-card-badge", gc.badge);
+      setText("gift-modal-title", gc.heading);
       setText("gift-brand-label", gc.brandLabel);
       setText("gift-card-type", gc.cardType);
       setText("gift-card-amount", gc.amount);

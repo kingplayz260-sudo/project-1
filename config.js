@@ -6,11 +6,11 @@
  */
 window.BIRTHDAY_CONFIG = {
   // Page title shown in the browser tab
-  pageTitle: "Happy Birthday ✨ | A Little Surprise",
+  pageTitle: "Happy Birthday Fatima ✨ | A Little Surprise",
 
   // Recipient details
-  recipientName: "[Her Name]",
-  recipientNickname: "[Her Nickname]",
+  recipientName: "Miss Bi Bi Fatima",
+  recipientNickname: "Fatima",
   birthdayDate: "[DD MMM YYYY]",
 
   // Optional portrait image path (e.g., "./images/photo.jpg").
@@ -28,8 +28,8 @@ window.BIRTHDAY_CONFIG = {
 
   // Stage 2: Greetings Interface
   greetings: {
-    heroBadge: "Celebrating You",
-    heroTitle: "Wishing You the Happiest Birthday, [Her Nickname]",
+    heroBadge: "Celebrating Fatima",
+    heroTitle: "Wishing You the Happiest Birthday, Fatima",
     heroLead:
       "[Write a warm opening sentence here — e.g. Here's to another year of laughter, memories, and everything that makes you shine.]",
 
@@ -65,7 +65,7 @@ window.BIRTHDAY_CONFIG = {
 
   // Stage 3: 4-Corner Gift Unlock & Amazon Gift Card Reveal
   giftStage: {
-    title: "Unlock the Birthday Vault",
+    title: "Unlock Fatima's Birthday Vault",
     instruction:
       "Tap all 4 \"Click Here\" seals in each corner to unwrap your gift.",
     cornerButtonLabel: "Click Here",
@@ -73,6 +73,7 @@ window.BIRTHDAY_CONFIG = {
     // Final revealed Amazon Gift Card details
     giftCard: {
       badge: "Birthday Gift Unlocked",
+      heading: "Surprise, Fatima! Your Gift Is Here",
       brandLabel: "amazon",
       cardType: "Gift Card",
       amount: "[₹ / $ AMOUNT]",
