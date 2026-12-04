@@ -543,53 +543,7 @@ body[data-stage="greetings"] .planet--left {
   width: min(100%, 440px);
   padding: clamp(1.85rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.4rem);
   text-align: center;
-  overflow: hidden;
   animation: popEnter 0.8s var(--ease-spring) both;
-}
-
-.popup-card > :not(.popup-bg-photo) {
-  position: relative;
-  z-index: 2;
-}
-
-.popup-bg-photo {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.popup-bg-photo[hidden] {
-  display: none !important;
-}
-
-.popup-bg-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0.78;
-  filter: saturate(1.06) contrast(1.03);
-  transform: scale(1.02);
-}
-
-.popup-bg-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(24, 8, 16, 0.24) 0%,
-    rgba(24, 8, 16, 0.45) 48%,
-    rgba(16, 5, 11, 0.72) 100%
-  );
-}
-
-.popup-card .eyebrow,
-.popup-card .popup-recipient,
-.popup-card .popup-subtitle {
-  text-shadow: 0 2px 12px rgba(10, 2, 7, 0.85);
 }
 
 @keyframes popEnter {
