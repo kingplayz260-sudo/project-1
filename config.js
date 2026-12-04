@@ -9,7 +9,7 @@ window.BIRTHDAY_CONFIG = {
   pageTitle: "Happy Birthday Fatima ✨ | A Little Surprise",
 
   // Recipient details
-  recipientName: "Miss Bi Bi Fatima",
+  recipientName: "Fatima",
   recipientNickname: "Fatima",
   birthdayDate: "14 FEB",
 
