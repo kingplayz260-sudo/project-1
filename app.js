@@ -56,6 +56,20 @@
     setText("popup-subtitle", cfg.popup?.subtitle);
     setText("popup-btn-text", cfg.popup?.buttonText);
 
+    const popupBgWrap = document.getElementById("popup-bg-photo");
+    const popupBgImg = document.getElementById("popup-bg-img");
+    if (popupBgWrap && popupBgImg && cfg.popup?.bgPhotoUrl) {
+      popupBgImg.src = cfg.popup.bgPhotoUrl;
+      popupBgWrap.hidden = false;
+      popupBgImg.addEventListener(
+        "error",
+        () => {
+          popupBgWrap.hidden = true;
+        },
+        { once: true }
+      );
+    }
+
     setText("greetings-date", cfg.birthdayDate);
     setText("greetings-hero-title", cfg.greetings?.heroTitle);
     setText("greetings-hero-lead", cfg.greetings?.heroLead);

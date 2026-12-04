@@ -20,6 +20,8 @@ window.BIRTHDAY_CONFIG = {
 
   // Stage 1: Opening Pop-up Panel
   popup: {
+    // Optional photo of you both for the Stage 1 card background (e.g., "./images/us.jpg")
+    bgPhotoUrl: "",
     eyebrow: "A Special Day",
     heading: "Happy Birthday",
     subtitle: "Made something special just for you. Tap below to begin.",

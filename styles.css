@@ -543,7 +543,42 @@ body[data-stage="greetings"] .planet--left {
   width: min(100%, 440px);
   padding: clamp(1.85rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.4rem);
   text-align: center;
+  overflow: hidden;
   animation: popEnter 0.8s var(--ease-spring) both;
+}
+
+.popup-card > :not(.popup-bg-photo) {
+  position: relative;
+  z-index: 2;
+}
+
+.popup-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.popup-bg-photo[hidden] {
+  display: none !important;
+}
+
+.popup-bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.46;
+  filter: saturate(1.06);
+  transform: scale(1.03);
+}
+
+.popup-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 32%, rgba(42, 16, 30, 0.36) 0%, rgba(28, 10, 20, 0.68) 65%, rgba(20, 7, 14, 0.82) 100%);
 }
 
 @keyframes popEnter {
