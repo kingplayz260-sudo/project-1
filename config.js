@@ -30,12 +30,12 @@ window.BIRTHDAY_CONFIG = {
   greetings: {
     heroTitle: "HAPPY BIRTHDAY MADAM JI",
     heroLead:
-      "[Write a warm opening sentence here — e.g. Here's to another year of laughter, memories, and everything that makes you shine.]",
+      "Hope u have a wonderful and an amazig year filled with happiness and success",
 
     // Add, remove, or edit greeting cards below
     cards: [
       {
-        tag: "01 · Main Wish",
+        tag: "",
         title: "[Your Main Birthday Message Title]",
         body: "[Write your heartfelt birthday wish here. Tell her what you wish for her year ahead, how proud you are of her, and how much she means to you.]",
       },
