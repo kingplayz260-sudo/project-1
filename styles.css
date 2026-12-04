@@ -570,8 +570,8 @@ body[data-stage="greetings"] .planet--left {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  opacity: 0.52;
-  filter: saturate(1.06) contrast(1.02);
+  opacity: 0.78;
+  filter: saturate(1.06) contrast(1.03);
   transform: scale(1.02);
 }
 
@@ -580,15 +580,16 @@ body[data-stage="greetings"] .planet--left {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(28, 10, 20, 0.44) 0%,
-    rgba(30, 10, 21, 0.6) 48%,
-    rgba(20, 7, 14, 0.82) 100%
+    rgba(24, 8, 16, 0.24) 0%,
+    rgba(24, 8, 16, 0.45) 48%,
+    rgba(16, 5, 11, 0.72) 100%
   );
 }
 
 .popup-card .eyebrow,
+.popup-card .popup-recipient,
 .popup-card .popup-subtitle {
-  text-shadow: 0 2px 10px rgba(12, 3, 8, 0.7);
+  text-shadow: 0 2px 12px rgba(10, 2, 7, 0.85);
 }
 
 @keyframes popEnter {
