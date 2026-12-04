@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive birthday surprise experience." />
+  <meta property="og:title" content="Happy Birthday ✨ | A Little Surprise" />
+  <meta property="og:description" content="Open your personalized birthday greetings and unlock your gift." />
+  <title>Happy Birthday ✨ | A Little Surprise</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Background Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <canvas id="fx-canvas"></canvas>
+  </div>
+
+  <!-- Top Utility Controls -->
+  <header class="top-bar">
+    <div class="stage-indicator" aria-label="Experience progress">
+      <span class="dot is-active" data-stage-dot="popup" title="Welcome"></span>
+      <span class="dot" data-stage-dot="greetings" title="Greetings"></span>
+      <span class="dot" data-stage-dot="gift" title="Gift Vault"></span>
+    </div>
+    <button id="sound-toggle" class="icon-pill" type="button" aria-label="Toggle sound effects" aria-pressed="true">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="sound-label">Sound On</span>
+    </button>
+  </header>
+
+  <main id="app">
+    <!-- ===================================================================
+         STAGE 1: OPENING POP-UP PANEL
+         =================================================================== -->
+    <section id="stage-popup" class="stage stage--active" aria-labelledby="popup-heading">
+      <div class="popup-backdrop">
+        <article class="glass-panel popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-heading">
+          <!-- Custom SVG Celebration Emblem -->
+          <div class="popup-graphics" aria-hidden="true">
+            <svg class="emblem-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="roseGoldGrad" x1="0" y1="0" x2="180" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE3DC" />
+                  <stop offset="45%" stop-color="#F4B2A6" />
+                  <stop offset="100%" stop-color="#D97C73" />
+                </linearGradient>
+                <linearGradient id="softGlow" x1="90" y1="10" x2="90" y2="130" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF2EE" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#F0A59B" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+
+              <!-- Orbit rings -->
+              <ellipse cx="90" cy="74" rx="66" ry="30" stroke="url(#roseGoldGrad)" stroke-opacity="0.35" stroke-width="1.2" transform="rotate(-12 90 74)" />
+              <ellipse cx="90" cy="74" rx="66" ry="30" stroke="url(#roseGoldGrad)" stroke-opacity="0.25" stroke-width="1.2" transform="rotate(14 90 74)" />
+
+              <!-- Layered birthday cake silhouette -->
+              <rect x="46" y="74" width="88" height="36" rx="12" fill="url(#softGlow)" stroke="url(#roseGoldGrad)" stroke-width="2" />
+              <rect x="58" y="50" width="64" height="26" rx="10" fill="url(#softGlow)" stroke="url(#roseGoldGrad)" stroke-width="2" />
+              <!-- Scalloped icing -->
+              <path d="M48 84 Q59 94 70 84 T92 84 T114 84 T132 84" stroke="url(#roseGoldGrad)" stroke-width="2" stroke-linecap="round" fill="none" />
+              <!-- Candles -->
+              <line x1="74" y1="50" x2="74" y2="33" stroke="url(#roseGoldGrad)" stroke-width="3" stroke-linecap="round" />
+              <line x1="90" y1="50" x2="90" y2="29" stroke="url(#roseGoldGrad)" stroke-width="3" stroke-linecap="round" />
+              <line x1="106" y1="50" x2="106" y2="33" stroke="url(#roseGoldGrad)" stroke-width="3" stroke-linecap="round" />
+              <!-- Flames -->
+              <path class="flame" d="M74 22 C77 26, 77 30, 74 31 C71 30, 71 26, 74 22 Z" fill="#FFD3A8" />
+              <path class="flame flame--delay" d="M90 17 C93.5 22, 93.5 26, 90 27.5 C86.5 26, 86.5 22, 90 17 Z" fill="#FFE6C7" />
+              <path class="flame" d="M106 22 C109 26, 109 30, 106 31 C103 30, 103 26, 106 22 Z" fill="#FFD3A8" />
+
+              <!-- Sparkle stars -->
+              <path class="sparkle" d="M26 42 L29 49 L36 52 L29 55 L26 62 L23 55 L16 52 L23 49 Z" fill="url(#roseGoldGrad)" />
+              <path class="sparkle sparkle--delay" d="M152 34 L154.5 40 L160 42.5 L154.5 45 L152 51 L149.5 45 L144 42.5 L149.5 40 Z" fill="url(#roseGoldGrad)" />
+              <circle cx="38" cy="104" r="3" fill="#FAD2C8" fill-opacity="0.7" />
+              <circle cx="146" cy="96" r="2.5" fill="#FAD2C8" fill-opacity="0.7" />
+            </svg>
+          </div>
+
+          <span class="eyebrow" id="popup-eyebrow">A Special Day</span>
+          <h1 id="popup-heading" class="popup-title">Happy Birthday</h1>
+          <p class="popup-recipient" id="popup-recipient">[Her Name]</p>
+          <p class="popup-subtitle" id="popup-subtitle">
+            Made something special just for you. Tap below to begin.
+          </p>
+
+          <button id="btn-open-greetings" class="btn-primary btn-shimmer" type="button">
+            <span id="popup-btn-text">Click Here to Open ✨</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 2: GREETINGS INTERFACE
+         =================================================================== -->
+    <section id="stage-greetings" class="stage" aria-labelledby="greetings-hero-title" hidden>
+      <div class="greetings-container">
+        <!-- Hero Banner -->
+        <header class="greetings-hero reveal-item">
+          <div class="hero-meta">
+            <span class="pill-badge" id="greetings-hero-badge">Celebrating You</span>
+            <span class="date-chip" id="greetings-date">[DD MMM YYYY]</span>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h2 id="greetings-hero-title" class="hero-title">
+                Wishing You the Happiest Birthday, [Her Nickname]
+              </h2>
+              <p id="greetings-hero-lead" class="hero-lead"></p>
+            </div>
+
+            <!-- Portrait / Monogram Frame -->
+            <figure class="portrait-frame">
+              <div class="portrait-ring">
+                <img id="recipient-photo" alt="Birthday portrait" hidden />
+                <div id="portrait-fallback" class="portrait-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="54" stroke="url(#monogramGrad)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <path d="M60 88 C60 88 26 67 26 45 C26 33.5 35 25 45.5 25 C52 25 57.5 28.5 60 33.5 C62.5 28.5 68 25 74.5 25 C85 25 94 33.5 94 45 C94 67 60 88 60 88 Z" fill="url(#monogramGrad)" fill-opacity="0.22" stroke="url(#monogramGrad)" stroke-width="2" />
+                    <defs>
+                      <linearGradient id="monogramGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFE4DC" />
+                        <stop offset="100%" stop-color="#DE847A" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span id="portrait-initial" class="portrait-initial">H</span>
+                </div>
+              </div>
+              <figcaption id="photo-caption" class="portrait-caption"></figcaption>
+            </figure>
+          </div>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span id="scroll-teaser">Scroll down for your wishes &amp; surprise</span>
+            <div class="scroll-mouse">
+              <span class="scroll-wheel"></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Greeting Cards Grid -->
+        <div id="greetings-grid" class="greetings-grid" aria-label="Birthday wishes"></div>
+
+        <!-- Signature Card -->
+        <aside class="glass-panel signature-card reveal-item">
+          <p class="signature-label" id="signature-label">Always cheering for you,</p>
+          <p class="signature-name" id="signature-name">[Your Name]</p>
+        </aside>
+
+        <!-- Scroll-down CTA to open Stage 3 -->
+        <section class="next-stage-cta glass-panel reveal-item" aria-labelledby="next-stage-title">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="eyebrow" id="next-stage-eyebrow">Almost There</span>
+          <h3 id="next-stage-title" class="cta-title">Ready to unlock your birthday gift?</h3>
+          <button id="btn-open-gift-stage" class="btn-primary btn-shimmer" type="button">
+            <span id="next-stage-btn-text">Click Here for Your Gift 🎁</span>
+          </button>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STAGE 3: 4-CORNER GIFT UNLOCK INTERFACE
+         =================================================================== -->
+    <section id="stage-gift" class="stage stage--gift" aria-labelledby="gift-stage-title" hidden>
+      <!-- 4 Corner Unlock Buttons -->
+      <button class="corner-btn corner-btn--tl" type="button" data-corner="tl" aria-pressed="false">
+        <span class="corner-btn__dot" aria-hidden="true"></span>
+        <span class="corner-btn__text">Click Here</span>
+        <span class="corner-btn__check" aria-hidden="true">✓</span>
+      </button>
+
+      <button class="corner-btn corner-btn--tr" type="button" data-corner="tr" aria-pressed="false">
+        <span class="corner-btn__dot" aria-hidden="true"></span>
+        <span class="corner-btn__text">Click Here</span>
+        <span class="corner-btn__check" aria-hidden="true">✓</span>
+      </button>
+
+      <button class="corner-btn corner-btn--bl" type="button" data-corner="bl" aria-pressed="false">
+        <span class="corner-btn__dot" aria-hidden="true"></span>
+        <span class="corner-btn__text">Click Here</span>
+        <span class="corner-btn__check" aria-hidden="true">✓</span>
+      </button>
+
+      <button class="corner-btn corner-btn--br" type="button" data-corner="br" aria-pressed="false">
+        <span class="corner-btn__dot" aria-hidden="true"></span>
+        <span class="corner-btn__text">Click Here</span>
+        <span class="corner-btn__check" aria-hidden="true">✓</span>
+      </button>
+
+      <!-- SVG Energy Lines Connecting Corners to the Center Gift -->
+      <svg class="corner-beams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line id="beam-tl" class="beam" x1="8" y1="10" x2="50" y2="50" />
+        <line id="beam-tr" class="beam" x1="92" y1="10" x2="50" y2="50" />
+        <line id="beam-bl" class="beam" x1="8" y1="90" x2="50" y2="50" />
+        <line id="beam-br" class="beam" x1="92" y1="90" x2="50" y2="50" />
+      </svg>
+
+      <!-- Center Gift Vault -->
+      <div class="gift-vault">
+        <div class="vault-header">
+          <h2 id="gift-stage-title" class="vault-title">Unlock the Birthday Vault</h2>
+          <p id="gift-stage-instruction" class="vault-subtitle">
+            Tap all 4 "Click Here" seals in each corner to unwrap your gift.
+          </p>
+        </div>
+
+        <div id="gift-box-wrap" class="gift-box-wrap" data-unlocked="0">
+          <div class="gift-aura" aria-hidden="true"></div>
+
+          <!-- 3D CSS + SVG Gift Box -->
+          <div class="gift-box" aria-hidden="true">
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop bow-loop--left"></span>
+                <span class="bow-loop bow-loop--right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-band"></div>
+            </div>
+            <div class="gift-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <div class="lock-core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Seal Status Pills -->
+        <div class="seal-meter" aria-live="polite">
+          <div class="seal-pips" aria-hidden="true">
+            <span class="pip" data-pip="tl"></span>
+            <span class="pip" data-pip="tr"></span>
+            <span class="pip" data-pip="bl"></span>
+            <span class="pip" data-pip="br"></span>
+          </div>
+          <p id="seal-status-text" class="seal-status-text">0 of 4 seals unlocked</p>
+        </div>
+
+        <button id="btn-back-greetings" class="btn-ghost" type="button">
+          ← Back to Greetings
+        </button>
+      </div>
+
+      <!-- Final Gift Pop-up Modal (Revealed when 4/4 unlocked) -->
+      <div id="gift-reveal-modal" class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title" hidden>
+        <div class="gift-modal__card glass-panel">
+          <span class="pill-badge" id="gift-card-badge">Birthday Gift Unlocked</span>
+          <h3 id="gift-modal-title" class="gift-modal__heading">Surprise! Your Gift Is Here</h3>
+
+          <!-- Amazon Gift Card Visual -->
+          <div class="amazon-card">
+            <div class="amazon-card__top">
+              <div class="amazon-brand">
+                <span id="gift-brand-label" class="amazon-wordmark">amazon</span>
+                <span class="amazon-smile" aria-hidden="true"></span>
+              </div>
+              <span id="gift-card-type" class="amazon-type">Gift Card</span>
+            </div>
+
+            <div class="amazon-card__mid">
+              <span class="amazon-label">Gift Value</span>
+              <p id="gift-card-amount" class="amazon-amount">[₹ / $ AMOUNT]</p>
+            </div>
+
+            <p id="gift-card-message" class="amazon-note"></p>
+
+            <div class="amazon-code-box">
+              <div>
+                <span class="code-caption">Claim Code</span>
+                <code id="gift-claim-code" class="claim-code">[XXXX-XXXXXX-XXXX]</code>
+              </div>
+              <button id="btn-copy-code" class="btn-copy" type="button">
+                <span id="copy-btn-label">Copy Code</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="gift-redeem-hint" class="redeem-hint"></p>
+
+          <div class="gift-modal__actions">
+            <a id="gift-redeem-link" class="btn-primary btn-shimmer" href="https://www.amazon.in/gp/css/gc/payment" target="_blank" rel="noopener noreferrer">
+              <span id="gift-redeem-link-text">Go to Amazon Redeem</span>
+            </a>
+            <button id="btn-replay-confetti" class="btn-ghost" type="button">
+              Celebrate Again ✨
+            </button>
+            <button id="btn-modal-back" class="btn-ghost" type="button">
+              Back to Greetings
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
