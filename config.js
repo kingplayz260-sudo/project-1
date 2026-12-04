@@ -11,7 +11,7 @@ window.BIRTHDAY_CONFIG = {
   // Recipient details
   recipientName: "Miss Bi Bi Fatima",
   recipientNickname: "Fatima",
-  birthdayDate: "[DD MMM YYYY]",
+  birthdayDate: "14 FEB",
 
   // Optional portrait image path (e.g., "./images/photo.jpg").
   // Leave as "" to display the built-in rose-gold monogram emblem instead.
@@ -28,8 +28,7 @@ window.BIRTHDAY_CONFIG = {
 
   // Stage 2: Greetings Interface
   greetings: {
-    heroBadge: "Celebrating Fatima",
-    heroTitle: "Wishing You the Happiest Birthday, Fatima",
+    heroTitle: "HAPPY BIRTHDAY MADAM JI",
     heroLead:
       "[Write a warm opening sentence here — e.g. Here's to another year of laughter, memories, and everything that makes you shine.]",
 

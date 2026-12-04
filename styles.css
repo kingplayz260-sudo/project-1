@@ -194,6 +194,13 @@ body {
   }
 }
 
+/* Prevent left planet from sitting behind wide Stage 2 hero text */
+body[data-stage="greetings"] .planet--left {
+  left: clamp(-68px, -2vw, -16px);
+  top: 12%;
+  opacity: 0.68;
+}
+
 /* ==========================================================================
    TOP BAR & SHARED CONTROLS
    ========================================================================== */
@@ -440,9 +447,84 @@ body {
 
 .popup-card {
   width: min(100%, 440px);
-  padding: clamp(1.85rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.4rem);
+  padding: clamp(2rem, 4vw, 2.85rem) clamp(1.5rem, 4vw, 2.4rem);
   text-align: center;
+  overflow: hidden;
   animation: popEnter 0.8s var(--ease-spring) both;
+}
+
+.popup-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.float-heart {
+  position: absolute;
+  color: var(--rose-300);
+  filter: drop-shadow(0 0 8px rgba(244, 178, 166, 0.55));
+  animation: heartFloat 4.4s ease-in-out infinite alternate;
+}
+
+.fh-1 {
+  width: 22px;
+  top: 24px;
+  left: 28px;
+  opacity: 0.72;
+  transform: rotate(-14deg);
+}
+
+.fh-2 {
+  width: 16px;
+  top: 32px;
+  right: 32px;
+  color: var(--champagne);
+  opacity: 0.78;
+  animation-delay: -1.1s;
+}
+
+.fh-3 {
+  width: 26px;
+  top: 118px;
+  left: 22px;
+  color: var(--rose-200);
+  opacity: 0.45;
+  animation-delay: -2.2s;
+}
+
+.fh-4 {
+  width: 18px;
+  top: 126px;
+  right: 26px;
+  opacity: 0.68;
+  animation-delay: -0.7s;
+}
+
+.fh-5 {
+  width: 20px;
+  bottom: 72px;
+  left: 30px;
+  color: var(--champagne);
+  opacity: 0.5;
+  animation-delay: -2.8s;
+}
+
+.fh-6 {
+  width: 15px;
+  bottom: 66px;
+  right: 34px;
+  color: var(--rose-200);
+  opacity: 0.75;
+  animation-delay: -1.7s;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(0.95) rotate(-8deg);
+  }
+  100% {
+    transform: translateY(-9px) scale(1.12) rotate(8deg);
+  }
 }
 
 @keyframes popEnter {
@@ -527,6 +609,40 @@ body {
   font-family: var(--font-script);
   font-size: clamp(1.55rem, 4.5vw, 2rem);
   color: var(--rose-200);
+}
+
+.popup-dob {
+  margin: 0.75rem auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(246, 213, 176, 0.36);
+  background: rgba(246, 213, 176, 0.1);
+  color: var(--champagne);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.popup-dob svg {
+  width: 13px;
+  height: 13px;
+  color: var(--rose-300);
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
 }
 
 .popup-subtitle {

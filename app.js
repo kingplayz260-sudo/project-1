@@ -52,10 +52,10 @@
     setText("popup-eyebrow", cfg.popup?.eyebrow);
     setText("popup-heading", cfg.popup?.heading);
     setText("popup-recipient", cfg.recipientName);
+    setText("popup-dob", cfg.birthdayDate);
     setText("popup-subtitle", cfg.popup?.subtitle);
     setText("popup-btn-text", cfg.popup?.buttonText);
 
-    setText("greetings-hero-badge", cfg.greetings?.heroBadge);
     setText("greetings-date", cfg.birthdayDate);
     setText("greetings-hero-title", cfg.greetings?.heroTitle);
     setText("greetings-hero-lead", cfg.greetings?.heroLead);
@@ -215,6 +215,7 @@
 
     currentEl.classList.remove("stage--active");
     activeStage = targetKey;
+    document.body.dataset.stage = targetKey;
 
     stageDots.forEach((dot) => {
       dot.classList.toggle("is-active", dot.dataset.stageDot === targetKey);
@@ -414,7 +415,7 @@
 
   function initAmbientMotes() {
     ambientMotes.length = 0;
-    const count = prefersReducedMotion ? 0 : Math.min(34, Math.floor(window.innerWidth / 38));
+    const count = prefersReducedMotion ? 0 : Math.min(38, Math.floor(window.innerWidth / 34));
     for (let i = 0; i < count; i += 1) {
       ambientMotes.push({
         x: Math.random() * window.innerWidth,
@@ -423,8 +424,25 @@
         vy: -0.15 - Math.random() * 0.28,
         vx: (Math.random() - 0.5) * 0.18,
         alpha: 0.2 + Math.random() * 0.5,
+        isHeart: i % 4 === 0,
+        size: 5 + Math.random() * 5,
       });
     }
+  }
+
+  function drawMiniHeart(x, y, size) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    const topCurveHeight = size * 0.3;
+    ctx.moveTo(0, topCurveHeight);
+    ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+    ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+    ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+    ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   function burstConfetti(originX, originY, amount = 45) {
@@ -459,10 +477,15 @@
       if (mote.x > window.innerWidth + 10) mote.x = -10;
 
       ctx.globalAlpha = mote.alpha;
-      ctx.fillStyle = "#FFD8CF";
-      ctx.beginPath();
-      ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
-      ctx.fill();
+      if (mote.isHeart) {
+        ctx.fillStyle = "#F4B2A6";
+        drawMiniHeart(mote.x, mote.y, mote.size);
+      } else {
+        ctx.fillStyle = "#FFD8CF";
+        ctx.beginPath();
+        ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     for (let i = confettiPieces.length - 1; i >= 0; i -= 1) {
@@ -495,6 +518,7 @@
   // --------------------------------------------------------------------------
   // BOOTSTRAP
   // --------------------------------------------------------------------------
+  document.body.dataset.stage = activeStage;
   hydrateContent();
   resizeCanvas();
   initAmbientMotes();
