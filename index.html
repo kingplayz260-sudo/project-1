@@ -26,6 +26,126 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+
+    <!-- Cosmic Saturn Planets (Left & Right) -->
+    <div class="cosmic-planets">
+      <!-- Left Saturn: Rose-Gold & Velvet Plum -->
+      <div class="planet planet--left">
+        <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="planetLeftGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F4B2A6" stop-opacity="0.34" />
+              <stop offset="65%" stop-color="#D86E68" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#D86E68" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="planetLeftBody" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#FFEAE4" />
+              <stop offset="32%" stop-color="#F2ABA0" />
+              <stop offset="72%" stop-color="#9A4259" />
+              <stop offset="100%" stop-color="#3B1426" />
+            </radialGradient>
+            <linearGradient id="ringLeftGrad" x1="20" y1="110" x2="280" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE3DC" stop-opacity="0.2" />
+              <stop offset="25%" stop-color="#FFD0C6" stop-opacity="0.78" />
+              <stop offset="50%" stop-color="#FFF2EE" stop-opacity="0.92" />
+              <stop offset="75%" stop-color="#E89388" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#D86E68" stop-opacity="0.18" />
+            </linearGradient>
+            <clipPath id="planetLeftClip">
+              <circle cx="150" cy="110" r="54" />
+            </clipPath>
+          </defs>
+
+          <!-- Soft Outer Halo -->
+          <circle cx="150" cy="110" r="96" fill="url(#planetLeftGlow)" />
+
+          <!-- Back Half of Saturn Rings -->
+          <g transform="rotate(-18 150 110)">
+            <path d="M 26 110 A 124 33 0 0 1 274 110" stroke="url(#ringLeftGrad)" stroke-width="11" stroke-linecap="round" opacity="0.58" />
+            <path d="M 52 110 A 98 24 0 0 1 248 110" stroke="#FFE8E2" stroke-width="4.5" stroke-linecap="round" opacity="0.45" />
+          </g>
+
+          <!-- Planet Sphere & Atmospheric Bands -->
+          <circle cx="150" cy="110" r="54" fill="url(#planetLeftBody)" />
+          <g clip-path="url(#planetLeftClip)">
+            <ellipse cx="148" cy="84" rx="64" ry="11" fill="#FFF3EF" fill-opacity="0.16" transform="rotate(-18 150 110)" />
+            <ellipse cx="152" cy="105" rx="68" ry="13" fill="#6F283F" fill-opacity="0.28" transform="rotate(-18 150 110)" />
+            <ellipse cx="154" cy="128" rx="64" ry="10" fill="#F6C4B8" fill-opacity="0.14" transform="rotate(-18 150 110)" />
+            <circle cx="150" cy="110" r="53.2" stroke="#FFE7E1" stroke-opacity="0.35" stroke-width="1.2" />
+          </g>
+
+          <!-- Front Half of Saturn Rings -->
+          <g transform="rotate(-18 150 110)">
+            <path d="M 274 110 A 124 33 0 0 1 26 110" stroke="url(#ringLeftGrad)" stroke-width="12" stroke-linecap="round" />
+            <path d="M 248 110 A 98 24 0 0 1 52 110" stroke="#FFF4F0" stroke-width="4.5" stroke-linecap="round" opacity="0.72" />
+          </g>
+
+          <!-- Orbiting Moonlet & Sparkles -->
+          <circle cx="248" cy="64" r="5.5" fill="#FFE6DF" opacity="0.9" />
+          <path class="sparkle" d="M56 54 L58.5 60 L64.5 62.5 L58.5 65 L56 71 L53.5 65 L47.5 62.5 L53.5 60 Z" fill="#FFE3DC" opacity="0.85" />
+          <path class="sparkle sparkle--delay" d="M236 168 L238 172.5 L242.5 174.5 L238 176.5 L236 181 L234 176.5 L229.5 174.5 L234 172.5 Z" fill="#F6D5B0" opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- Right Saturn: Champagne-Gold & Peach Rose -->
+      <div class="planet planet--right">
+        <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="planetRightGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F6D5B0" stop-opacity="0.34" />
+              <stop offset="65%" stop-color="#E88F84" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#E88F84" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="planetRightBody" cx="38%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#FFF7EC" />
+              <stop offset="34%" stop-color="#F6CEAE" />
+              <stop offset="72%" stop-color="#B95D66" />
+              <stop offset="100%" stop-color="#45192B" />
+            </radialGradient>
+            <linearGradient id="ringRightGrad" x1="25" y1="110" x2="275" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6D5B0" stop-opacity="0.16" />
+              <stop offset="28%" stop-color="#FCE3C7" stop-opacity="0.8" />
+              <stop offset="52%" stop-color="#FFF8F0" stop-opacity="0.92" />
+              <stop offset="78%" stop-color="#F0A59B" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#D86E68" stop-opacity="0.16" />
+            </linearGradient>
+            <clipPath id="planetRightClip">
+              <circle cx="150" cy="110" r="50" />
+            </clipPath>
+          </defs>
+
+          <!-- Soft Outer Halo -->
+          <circle cx="150" cy="110" r="92" fill="url(#planetRightGlow)" />
+
+          <!-- Back Half of Saturn Rings -->
+          <g transform="rotate(16 150 110)">
+            <path d="M 32 110 A 118 30 0 0 1 268 110" stroke="url(#ringRightGrad)" stroke-width="10" stroke-linecap="round" opacity="0.56" />
+            <path d="M 58 110 A 92 22 0 0 1 242 110" stroke="#FFF2E2" stroke-width="4" stroke-linecap="round" opacity="0.42" />
+          </g>
+
+          <!-- Planet Sphere & Atmospheric Bands -->
+          <circle cx="150" cy="110" r="50" fill="url(#planetRightBody)" />
+          <g clip-path="url(#planetRightClip)">
+            <ellipse cx="148" cy="86" rx="60" ry="10" fill="#FFF8EE" fill-opacity="0.18" transform="rotate(16 150 110)" />
+            <ellipse cx="152" cy="107" rx="62" ry="12" fill="#7D3145" fill-opacity="0.25" transform="rotate(16 150 110)" />
+            <ellipse cx="150" cy="129" rx="58" ry="9" fill="#F8DEC0" fill-opacity="0.15" transform="rotate(16 150 110)" />
+            <circle cx="150" cy="110" r="49.2" stroke="#FFF0DE" stroke-opacity="0.35" stroke-width="1.2" />
+          </g>
+
+          <!-- Front Half of Saturn Rings -->
+          <g transform="rotate(16 150 110)">
+            <path d="M 268 110 A 118 30 0 0 1 32 110" stroke="url(#ringRightGrad)" stroke-width="11" stroke-linecap="round" />
+            <path d="M 242 110 A 92 22 0 0 1 58 110" stroke="#FFF7EC" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+          </g>
+
+          <!-- Orbiting Moonlet & Sparkles -->
+          <circle cx="54" cy="156" r="4.5" fill="#FCE5CA" opacity="0.88" />
+          <path class="sparkle sparkle--delay" d="M242 48 L244.5 54 L250.5 56.5 L244.5 59 L242 65 L239.5 59 L233.5 56.5 L239.5 54 Z" fill="#FFF1E0" opacity="0.85" />
+          <path class="sparkle" d="M68 58 L70 62.5 L74.5 64.5 L70 66.5 L68 71 L66 66.5 L61.5 64.5 L66 62.5 Z" fill="#F4B2A6" opacity="0.78" />
+        </svg>
+      </div>
+    </div>
+
     <canvas id="fx-canvas"></canvas>
   </div>
 

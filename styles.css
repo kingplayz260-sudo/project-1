@@ -121,6 +121,79 @@ body {
   }
 }
 
+/* Cosmic Background Saturn Planets */
+.cosmic-planets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.planet {
+  position: absolute;
+  opacity: 0;
+  animation: planetReveal 0.95s var(--ease-spring) forwards;
+}
+
+.planet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 20px 38px rgba(10, 2, 7, 0.45));
+}
+
+.planet--left {
+  left: clamp(-24px, 3vw, 56px);
+  top: clamp(14%, 24vh, 28%);
+  width: clamp(170px, 21vw, 285px);
+  animation-delay: 0.15s;
+}
+
+.planet--left svg {
+  animation: planetFloatLeft 7s ease-in-out infinite alternate;
+}
+
+.planet--right {
+  right: clamp(-24px, 3.5vw, 60px);
+  bottom: clamp(10%, 17vh, 22%);
+  width: clamp(150px, 18vw, 245px);
+  animation-delay: 0.3s;
+}
+
+.planet--right svg {
+  animation: planetFloatRight 8s ease-in-out -3s infinite alternate;
+}
+
+@keyframes planetReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+@keyframes planetFloatLeft {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(-1.5deg);
+  }
+  100% {
+    transform: translate3d(6px, 10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes planetFloatRight {
+  0% {
+    transform: translate3d(0, 8px, 0) rotate(1.5deg);
+  }
+  100% {
+    transform: translate3d(-6px, -8px, 0) rotate(-1.5deg);
+  }
+}
+
 /* ==========================================================================
    TOP BAR & SHARED CONTROLS
    ========================================================================== */
@@ -1272,6 +1345,20 @@ body {
 
   .portrait-frame {
     order: -1;
+  }
+
+  .planet--left {
+    width: 135px;
+    left: -26px;
+    top: 10%;
+    opacity: 0.72;
+  }
+
+  .planet--right {
+    width: 120px;
+    right: -22px;
+    bottom: 8%;
+    opacity: 0.72;
   }
 }
 
