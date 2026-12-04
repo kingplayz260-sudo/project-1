@@ -423,9 +423,9 @@
         r: 1 + Math.random() * 2.2,
         vy: -0.15 - Math.random() * 0.28,
         vx: (Math.random() - 0.5) * 0.18,
-        alpha: 0.2 + Math.random() * 0.5,
-        isHeart: i % 4 === 0,
-        size: 5 + Math.random() * 5,
+        alpha: 0.24 + Math.random() * 0.5,
+        isHeart: i % 3 === 0,
+        size: 6 + Math.random() * 6,
       });
     }
   }
